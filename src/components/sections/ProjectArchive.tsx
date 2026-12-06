@@ -50,9 +50,9 @@ export function ProjectArchive() {
     <section
       id="proyek"
       aria-labelledby="proyek-heading"
-      className="w-full bg-[#F7F6F2] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+      className="w-full bg-[#F7F6F2] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-10">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 sm:gap-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-lg space-y-2">
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#57554F]">

@@ -139,14 +139,17 @@ export function ConcaveCarousel({
   if (total === 0) return null;
 
   const isMobile = stageSize.w < 640;
-  // Scale card strictly from stage height so 4:5 posters never clip top or bottom
+  // Scale card strictly from stage height & width so 4:5 posters stay sharp with visible curved side previews on 375px phones
   const cardHeight = Math.round(
-    Math.min(stageSize.h * 0.86, isMobile ? 320 : 390)
+    Math.min(
+      stageSize.h * 0.86,
+      isMobile ? Math.min(300, (stageSize.w * 0.62) / 0.8) : 390
+    )
   );
   const cardWidth = Math.round(cardHeight * 0.8);
-  const xStep = isMobile ? cardWidth * 1.08 : cardWidth * 1.15;
-  const angleStep = isMobile ? 24 : 20;
-  const zDepthStep = isMobile ? 56 : 82;
+  const xStep = isMobile ? cardWidth * 1.02 : cardWidth * 1.15;
+  const angleStep = isMobile ? 22 : 20;
+  const zDepthStep = isMobile ? 48 : 82;
   const half = total / 2;
 
   const activeItem = items[activeIndex] ?? items[0];

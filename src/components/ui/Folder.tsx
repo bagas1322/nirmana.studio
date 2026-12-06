@@ -43,6 +43,15 @@ export function Folder({
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [zoomedItem, setZoomedItem] = useState<FolderPaperItem | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [isCompactViewport, setIsCompactViewport] = useState<boolean>(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsCompactViewport(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (!zoomedItem) return;
@@ -77,11 +86,15 @@ export function Folder({
     }
 
     const spread = total > 1 ? index - (total - 1) / 2 : 0;
+    const xStep = isCompactViewport ? 44 : 74;
+    const baseY = isCompactViewport ? -94 : -118;
+    const hoverY = isCompactViewport ? -110 : -142;
+
     return {
-      x: spread * 74,
-      y: hovered ? -142 : -118 - Math.abs(spread) * 6,
-      rotate: hovered ? spread * 2 : spread * 7.5,
-      scale: hovered ? 1.05 : 1,
+      x: spread * xStep,
+      y: hovered ? hoverY : baseY - Math.abs(spread) * 5,
+      rotate: hovered ? spread * 2 : spread * (isCompactViewport ? 6 : 7.5),
+      scale: hovered ? 1.04 : 1,
     };
   };
 

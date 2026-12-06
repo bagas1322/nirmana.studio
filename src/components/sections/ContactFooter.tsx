@@ -137,9 +137,9 @@ export function ContactFooter() {
       <section
         id="kontak"
         aria-labelledby="kontak-heading"
-        className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+        className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
       >
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           {/* Left column: collaboration invite, response time, direct cards, 3-step summary */}
           <div className="flex flex-col justify-between gap-8">
             <div className="space-y-4">
@@ -255,7 +255,7 @@ export function ContactFooter() {
           </div>
 
           {/* Right column: crisp matte structured contact form */}
-          <div className="rounded-[20px] border border-[#E2DFD7] bg-[#FFFFFF] p-6 sm:p-8">
+          <div className="rounded-[20px] border border-[#E2DFD7] bg-[#FFFFFF] p-5 sm:p-8">
             {status === "success" ? (
               <div role="status" className="flex flex-col items-start gap-4 py-8">
                 <CheckCircle2
@@ -329,7 +329,7 @@ export function ContactFooter() {
                       placeholder="Nama Anda"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? "name-error" : undefined}
-                      className="min-h-[46px] w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32]"
+                      className="min-h-[46px] w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-base text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32] sm:text-sm"
                     />
                     {errors.name && (
                       <p
@@ -364,7 +364,7 @@ export function ContactFooter() {
                       aria-describedby={
                         errors.contact ? "contact-error" : undefined
                       }
-                      className="min-h-[46px] w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32]"
+                      className="min-h-[46px] w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-base text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32] sm:text-sm"
                     />
                     {errors.contact && (
                       <p
@@ -393,7 +393,7 @@ export function ContactFooter() {
                       onChange={(e) =>
                         setForm({ ...form, packageType: e.target.value })
                       }
-                      className="min-h-[46px] w-full cursor-pointer rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] focus:border-[#1E3F32]"
+                      className="min-h-[46px] w-full cursor-pointer rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-base text-[#18181B] focus:border-[#1E3F32] sm:text-sm"
                     >
                       {PACKAGE_OPTIONS.map((option) => (
                         <option key={option} value={option}>
@@ -419,7 +419,7 @@ export function ContactFooter() {
                         setForm({ ...form, deadline: e.target.value })
                       }
                       placeholder="Contoh: 3 hari lagi / 20 Desember"
-                      className="min-h-[46px] w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32]"
+                      className="min-h-[46px] w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 text-base text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32] sm:text-sm"
                     />
                   </div>
                 </div>
@@ -446,7 +446,7 @@ export function ContactFooter() {
                     aria-describedby={
                       errors.message ? "message-error" : undefined
                     }
-                    className="w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] p-3.5 text-sm text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32]"
+                    className="w-full rounded-[10px] border border-[#E2DFD7] bg-[#F7F6F2] p-3.5 text-base text-[#18181B] placeholder:text-[#57554F]/70 focus:border-[#1E3F32] sm:text-sm"
                   />
                   {errors.message && (
                     <p
@@ -476,11 +476,11 @@ export function ContactFooter() {
 
       {/* Signature Editorial Footer */}
       <footer className="border-t border-[#E2DFD7] bg-[#FFFFFF]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 pb-10 pt-14 sm:px-8 sm:pt-16 lg:px-12">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-10 pt-12 sm:gap-12 sm:px-8 sm:pt-16 lg:px-12">
           {/* Large Studio Identity Block */}
-          <div className="flex flex-col gap-8 border-b border-[#E2DFD7] pb-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-md space-y-3">
-              <p className="font-heading text-4xl font-bold tracking-[-0.03em] text-[#18181B] sm:text-5xl">
+          <div className="flex flex-col gap-7 border-b border-[#E2DFD7] pb-8 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-md space-y-2.5">
+              <p className="font-heading text-3xl font-bold tracking-[-0.03em] text-[#18181B] sm:text-5xl">
                 nirmana.studio
               </p>
               <p className="text-sm leading-relaxed text-[#57554F]">
@@ -490,8 +490,11 @@ export function ContactFooter() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <nav aria-label="Navigasi cepat footer" className="flex flex-wrap gap-5">
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
+              <nav
+                aria-label="Navigasi cepat footer"
+                className="grid w-full grid-cols-2 gap-x-6 gap-y-1 sm:flex sm:w-auto sm:flex-wrap sm:gap-5"
+              >
                 {QUICK_LINKS.map((link) => (
                   <a
                     key={link.target}
@@ -513,7 +516,7 @@ export function ContactFooter() {
               <button
                 type="button"
                 onClick={() => scrollToSection(0)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-4 text-sm font-medium text-[#18181B] transition-colors hover:border-[#1E3F32] hover:text-[#1E3F32]"
+                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-4 text-sm font-medium text-[#18181B] transition-colors hover:border-[#1E3F32] hover:text-[#1E3F32] sm:w-auto"
               >
                 <span>Kembali ke Atas</span>
                 <ArrowUp className="h-4 w-4" aria-hidden="true" />
@@ -522,14 +525,14 @@ export function ContactFooter() {
           </div>
 
           {/* Bottom Copyright & Social Row */}
-          <div className="flex flex-col items-start justify-between gap-4 text-xs text-[#57554F] sm:flex-row sm:items-center sm:text-sm">
+          <div className="flex flex-col items-start justify-between gap-3 text-xs text-[#57554F] sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
             <p>© 2026 nirmana.studio · Crafted in Canva.</p>
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-[#18181B]"
+                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#18181B]"
               >
                 WhatsApp ({WHATSAPP_DISPLAY})
               </a>
@@ -537,13 +540,13 @@ export function ContactFooter() {
                 href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-[#18181B]"
+                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#18181B]"
               >
                 @{INSTAGRAM_HANDLE}
               </a>
               <a
                 href={`mailto:${EMAIL_ADDRESS}`}
-                className="transition-colors hover:text-[#18181B]"
+                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#18181B]"
               >
                 {EMAIL_ADDRESS}
               </a>

@@ -72,11 +72,18 @@
 
 .masonry-card__media[data-panoramic="true"] {
   aspect-ratio: auto;
-  height: 180px;
+  height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 14px;
+}
+
+@media (min-width: 640px) {
+  .masonry-card__media[data-panoramic="true"] {
+    height: 180px;
+    padding: 20px;
+  }
 }
 
 .masonry-card__img {
@@ -129,9 +136,16 @@
 .masonry-card__meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px 20px;
+  gap: 5px;
+  padding: 15px 16px 18px;
   background-color: #FFFFFF;
+}
+
+@media (min-width: 640px) {
+  .masonry-card__meta {
+    gap: 6px;
+    padding: 18px 20px 20px;
+  }
 }
 
 .masonry-card__kicker {

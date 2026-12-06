@@ -115,28 +115,35 @@
   position: relative;
   width: 100%;
   max-width: 540px;
+  max-height: 85dvh;
+  overflow-y: auto;
   border-radius: 20px;
   border: 1px solid #E2E0D8;
   background-color: var(--folder-paper, #FFFFFF);
   color: #1C1C1E;
-  padding: 28px;
+  padding: 24px;
   box-shadow: 0 28px 60px -24px rgba(18, 18, 19, 0.5);
 }
 
 @media (max-width: 640px) {
   .rb-folder-root {
-    padding-top: 132px;
+    padding-top: 118px;
+    padding-bottom: 12px;
   }
 
   .rb-folder-stage {
-    width: 300px;
-    height: 196px;
+    width: 272px;
+    height: 178px;
   }
 
   .rb-folder-paper {
-    width: 138px;
-    margin-left: -69px;
-    height: 138px;
-    padding: 12px;
+    width: 118px;
+    margin-left: -59px;
+    height: 124px;
+    padding: 10px;
+  }
+
+  .rb-folder-front {
+    padding: 18px 20px;
   }
 }

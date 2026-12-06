@@ -10,9 +10,9 @@ export function BeforeAfterSection() {
   return (
     <section
       aria-labelledby="before-after-heading"
-      className="w-full border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+      className="w-full border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         {/* Left editorial copy */}
         <div className="space-y-5">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[var(--text-secondary)]">
@@ -84,14 +84,14 @@ export function BeforeAfterSection() {
                   className="object-cover object-center opacity-55 grayscale contrast-75 brightness-110"
                 />
                 {/* Unstructured legacy draft overlay */}
-                <div className="absolute inset-x-6 top-16 rounded-[6px] border-2 border-dashed border-[#575652] bg-[#F8F7F4]/90 p-4 text-left">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#575652]">
+                <div className="absolute inset-x-4 top-12 rounded-[6px] border-2 border-dashed border-[#575652] bg-[#F8F7F4]/92 p-3 text-left sm:inset-x-6 sm:top-16 sm:p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#575652] sm:text-[11px]">
                     Draf Awal (Belum Ditata)
                   </p>
-                  <p className="mt-1 font-heading text-xl font-bold text-[#1C1C1E]">
+                  <p className="mt-1 font-heading text-base font-bold text-[#1C1C1E] sm:text-xl">
                     INTERSTELLAR EVENT POSTER
                   </p>
-                  <p className="mt-1 text-xs text-[#575652]">
+                  <p className="mt-1 text-[11px] leading-snug text-[#575652] sm:text-xs">
                     Teks menumpuk di area subjek utama tanpa hierarki ukuran dan
                     tone warna belum diselaraskan.
                   </p>

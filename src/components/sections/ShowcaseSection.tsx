@@ -24,7 +24,7 @@ export function ShowcaseSection() {
     <section
       id="showcase"
       aria-labelledby="showcase-heading"
-      className="stage-dark relative z-20 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden rounded-t-[28px] bg-[#111113] pb-8 pt-10 text-[#F3EDE4] sm:rounded-t-[36px] sm:pb-10 sm:pt-12"
+      className="stage-dark relative z-20 flex min-h-[100dvh] w-full flex-col justify-between gap-5 overflow-hidden rounded-t-[24px] bg-[#111113] pb-8 pt-10 text-[#F3EDE4] sm:rounded-t-[36px] sm:pb-10 sm:pt-12 lg:min-h-[100svh]"
     >
       {/* Zone 1: Top Header */}
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12">

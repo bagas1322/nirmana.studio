@@ -118,9 +118,9 @@ export function ProcessServices() {
     <section
       id="layanan"
       aria-labelledby="layanan-heading"
-      className="w-full border-t border-[#E2DFD7] bg-[#F7F6F2] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+      className="w-full border-t border-[#E2DFD7] bg-[#F7F6F2] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-24">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 sm:gap-24">
         {/* 4-Step Editorial Process */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div className="space-y-3 lg:sticky lg:top-28 lg:self-start">
@@ -187,8 +187,8 @@ export function ProcessServices() {
                   key={tier.id}
                   className={
                     isFeatured
-                      ? "relative flex flex-col justify-between rounded-[20px] border border-[#1E3F32] bg-[#1E3F32] p-7 text-[#F7F6F2] shadow-[0_24px_48px_-22px_rgba(30,63,50,0.45)] lg:-translate-y-2 sm:p-8"
-                      : "relative flex flex-col justify-between rounded-[20px] border border-[#E2DFD7] bg-[#FFFFFF] p-7 text-[#18181B] transition-colors hover:border-[#1E3F32] sm:p-8"
+                      ? "relative flex flex-col justify-between rounded-[20px] border border-[#1E3F32] bg-[#1E3F32] p-5 text-[#F7F6F2] shadow-[0_24px_48px_-22px_rgba(30,63,50,0.45)] sm:p-8 lg:-translate-y-2"
+                      : "relative flex flex-col justify-between rounded-[20px] border border-[#E2DFD7] bg-[#FFFFFF] p-5 text-[#18181B] transition-colors hover:border-[#1E3F32] sm:p-8"
                   }
                 >
                   <div className="space-y-5">
@@ -228,12 +228,12 @@ export function ProcessServices() {
                       >
                         {tier.name}
                       </h3>
-                      <div className="flex items-baseline gap-1.5">
+                      <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                         <span
                           className={
                             isFeatured
-                              ? "font-heading text-3xl font-bold tracking-tight text-[#F7F6F2]"
-                              : "font-heading text-3xl font-bold tracking-tight text-[#1E3F32]"
+                              ? "font-heading text-2xl font-bold tracking-tight text-[#F7F6F2] sm:text-3xl"
+                              : "font-heading text-2xl font-bold tracking-tight text-[#1E3F32] sm:text-3xl"
                           }
                         >
                           {tier.price}

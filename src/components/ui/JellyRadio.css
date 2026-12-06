@@ -5,11 +5,27 @@
   gap: var(--jr-gap, 10px);
   max-width: 100%;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   padding: 6px;
   border-radius: 16px;
   border: 1px solid #E2DFD7;
   background-color: #FFFFFF;
   isolation: isolate;
+}
+
+@media (max-width: 639px) {
+  .jr-group {
+    width: 100%;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+
+  .jr-chip {
+    padding: 0 13px;
+    font-size: 0.8125rem;
+    scroll-snap-align: start;
+  }
 }
 
 .jr-chip {

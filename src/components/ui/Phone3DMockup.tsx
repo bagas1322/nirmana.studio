@@ -96,30 +96,30 @@ export function Phone3DMockup({ projects }: Phone3DMockupProps) {
           className="mx-auto mt-2 hidden"
         />
 
-        {/* 3D iPhone Chassis (Strictly solid matte tones, no gradients) */}
-        <div className="relative h-[470px] w-[246px] rounded-[42px] border-[3px] border-[#333338] bg-[#1C1C1E] p-[10px] shadow-[0_26px_48px_-20px_rgba(28,28,30,0.34)] sm:h-[540px] sm:w-[278px] sm:rounded-[48px] sm:p-[11px]">
+        {/* 3D iPhone Chassis (Strictly solid matte tones, proportional mobile scale) */}
+        <div className="relative h-[380px] w-[202px] rounded-[36px] border-[3px] border-[#333338] bg-[#1C1C1E] p-[8px] shadow-[0_24px_44px_-20px_rgba(28,28,30,0.34)] sm:h-[490px] sm:w-[254px] sm:rounded-[44px] sm:p-[10px] lg:h-[540px] lg:w-[278px] lg:rounded-[48px] lg:p-[11px]">
           {/* Side hardware buttons */}
           <span
             aria-hidden="true"
-            className="absolute -left-[5px] top-24 h-8 w-[3px] rounded-l-sm bg-[#2E2E32]"
+            className="absolute -left-[5px] top-20 h-7 w-[3px] rounded-l-sm bg-[#2E2E32] sm:top-24 sm:h-8"
           />
           <span
             aria-hidden="true"
-            className="absolute -left-[5px] top-36 h-12 w-[3px] rounded-l-sm bg-[#2E2E32]"
+            className="absolute -left-[5px] top-32 h-10 w-[3px] rounded-l-sm bg-[#2E2E32] sm:top-36 sm:h-12"
           />
           <span
             aria-hidden="true"
-            className="absolute -right-[5px] top-32 h-16 w-[3px] rounded-r-sm bg-[#2E2E32]"
+            className="absolute -right-[5px] top-28 h-14 w-[3px] rounded-r-sm bg-[#2E2E32] sm:top-32 sm:h-16"
           />
 
           {/* Inner screen bezel */}
-          <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[33px] bg-[#121213] sm:rounded-[38px]">
+          <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[29px] bg-[#121213] sm:rounded-[35px] lg:rounded-[38px]">
             {/* Dynamic Island */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-3 z-20 flex h-[22px] w-[76px] -translate-x-1/2 items-center justify-end rounded-full bg-[#0A0A0B] px-2.5"
+              className="pointer-events-none absolute left-1/2 top-2.5 z-20 flex h-[18px] w-[64px] -translate-x-1/2 items-center justify-end rounded-full bg-[#0A0A0B] px-2 sm:top-3 sm:h-[22px] sm:w-[76px] sm:px-2.5"
             >
-              <span className="h-2 w-2 rounded-full bg-[#242428]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#242428] sm:h-2 sm:w-2" />
             </div>
 
             {/* Interactive poster screen */}

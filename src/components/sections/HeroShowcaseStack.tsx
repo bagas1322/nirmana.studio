@@ -26,31 +26,37 @@ export function HeroShowcaseStack() {
 
       if (reducedMotion) return;
 
-      gsap.fromTo(
-        heroEl,
-        { scale: 1, opacity: 1 },
-        {
-          scale: 0.94,
-          opacity: 0.45,
-          ease: "none",
-          scrollTrigger: {
-            trigger: showcaseEl,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-          },
-        }
-      );
+      // Apply sticky overlap parallax on desktop (>= 1024px) so mobile users never have Hero CTA obscured
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        gsap.fromTo(
+          heroEl,
+          { scale: 1, opacity: 1 },
+          {
+            scale: 0.94,
+            opacity: 0.45,
+            ease: "none",
+            scrollTrigger: {
+              trigger: showcaseEl,
+              start: "top bottom",
+              end: "top top",
+              scrub: true,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
     },
     { scope: containerRef }
   );
 
   return (
-    <div ref={containerRef} className="relative bg-[var(--bg-primary)]">
-      {/* Sticky Hero layer (ONLY for Hero -> Showcase transition) */}
+    <div ref={containerRef} className="relative bg-[#F7F6F2]">
+      {/* Sticky Hero layer on desktop; natural non-overlapping flow on mobile */}
       <div
         ref={heroLayerRef}
-        className="sticky top-0 z-10 origin-top will-change-transform"
+        className="relative z-10 origin-top lg:sticky lg:top-0 lg:will-change-transform"
       >
         <HeroSection />
       </div>

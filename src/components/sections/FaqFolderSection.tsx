@@ -50,7 +50,7 @@ export function FaqFolderSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="w-full border-t border-[#E2DFD7] bg-[#FFFFFF] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+      className="w-full border-t border-[#E2DFD7] bg-[#FFFFFF] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
       <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center">
         <div className="max-w-lg space-y-2">
