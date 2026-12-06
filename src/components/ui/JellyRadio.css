@@ -1,0 +1,72 @@
+.jr-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--jr-gap, 10px);
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid #E2DFD7;
+  background-color: #FFFFFF;
+  isolation: isolate;
+}
+
+.jr-chip {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 11px;
+  background-color: var(--jr-chip, #EFECE6);
+  color: var(--jr-text, #18181B);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  isolation: isolate;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.jr-chip:hover {
+  background-color: #E4E0D8;
+}
+
+.jr-chip[data-active="true"] {
+  background-color: transparent;
+  color: var(--jr-active-text, #F7F6F2);
+}
+
+.jr-chip:focus-visible {
+  outline: 2px solid #1E3F32;
+  outline-offset: 2px;
+}
+
+.jr-active-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 11px;
+  background-color: var(--jr-active, #1E3F32);
+  pointer-events: none;
+}
+
+.jr-label {
+  position: relative;
+  z-index: 2;
+}
+
+.jr-count {
+  position: relative;
+  z-index: 2;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}

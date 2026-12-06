@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  /* Primitive tokens (nirmana.studio Matte Editorial) */
+  --palette-alabaster: #F7F6F2;
+  --palette-paper: #FFFFFF;
+  --palette-muted: #EFECE6;
+  --palette-sand: #E2DFD7;
+  --palette-ink: #18181B;
+  --palette-stone: #57554F;
+  --palette-forest: #1E3F32;
+  --palette-forest-hover: #163026;
+  --palette-forest-soft: #E9EFEA;
+  --palette-stage: #111113;
+  --palette-stage-surface: #1B1B1E;
+  --palette-stage-ink: #F3EDE4;
+  --palette-stage-muted: #A8A29E;
+  --palette-stage-border: #2B2A28;
+  --palette-danger: #9B2C2C;
+  --palette-danger-bg: #FDF2F2;
+
+  /* Semantic tokens */
+  --bg-primary: var(--palette-alabaster);
+  --bg-card: var(--palette-paper);
+  --bg-muted: var(--palette-muted);
+  --border-subtle: var(--palette-sand);
+  --text-primary: var(--palette-ink);
+  --text-secondary: var(--palette-stone);
+  --accent-primary: var(--palette-forest);
+  --accent-hover: var(--palette-forest-hover);
+  --accent-soft: var(--palette-forest-soft);
+  --accent-fg: var(--palette-alabaster);
+  --stage-bg: var(--palette-stage);
+  --stage-surface: var(--palette-stage-surface);
+  --stage-ink: var(--palette-stage-ink);
+  --stage-muted: var(--palette-stage-muted);
+  --stage-border: var(--palette-stage-border);
+
+  /* Component tokens */
+  --nav-bg: var(--palette-paper);
+  --nav-border: var(--palette-sand);
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-card);
+  --color-border: var(--border-subtle);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--accent-primary);
+  --color-accent-foreground: var(--accent-fg);
+  --color-stage: var(--stage-bg);
+  --color-stage-ink: var(--stage-ink);
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-display), Georgia, serif;
+  --font-editorial: var(--font-serif-display), Georgia, serif;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-editorial {
+  font-family: var(--font-serif-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.stage-dark .font-editorial {
+  font-family: var(--font-serif-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+:focus-visible {
+  outline: 2px solid var(--stage-ink);
+  outline-offset: 2px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
