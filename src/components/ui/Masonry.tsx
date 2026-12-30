@@ -9,6 +9,8 @@ import {
   ArrowRight01Icon,
   Cancel01Icon,
 } from "@hugeicons/core-free-icons";
+import { CanvaLogo, FigmaLogo } from "@/components/ui/ToolLogos";
+import type { DesignTool } from "@/data/projects";
 import "./Masonry.css";
 
 export interface MasonryItem {
@@ -24,6 +26,7 @@ export interface MasonryItem {
   aspectRatio?: string;
   year?: string;
   dominantTone?: string;
+  tools?: DesignTool[];
 }
 
 interface MasonryProps {
@@ -150,36 +153,34 @@ export function Masonry({
         style={styleVars}
         className="masonry-grid"
       >
-        <AnimatePresence mode="popLayout">
-          {orderedItems.map((item, idx) => (
-            <MasonryCardItem
-              key={item.id}
-              item={item}
-              index={idx}
-              animateFrom={animateFrom}
-              stagger={stagger}
-              duration={duration}
-              bounce={bounce}
-              blurToFocus={blurToFocus}
-              revealOnScroll={revealOnScroll}
-              hoverEffect={hoverEffect}
-              captions={captions}
-              draggable={draggable}
-              dimmed={focusOnHover && hoveredId !== null && hoveredId !== item.id}
-              prefersReducedMotion={prefersReducedMotion}
-              onHoverStart={() => setHoveredId(item.id)}
-              onHoverEnd={() =>
-                setHoveredId((prev) => (prev === item.id ? null : prev))
-              }
-              onDragStartCard={() => setDraggedId(item.id)}
-              onDragOverCard={() => handleSwap(item.id)}
-              onDragEndCard={() => setDraggedId(null)}
-              onOpen={() => {
-                if (lightbox) setActiveLightboxIdx(idx);
-              }}
-            />
-          ))}
-        </AnimatePresence>
+        {orderedItems.map((item, idx) => (
+          <MasonryCardItem
+            key={item.id}
+            item={item}
+            index={idx}
+            animateFrom={animateFrom}
+            stagger={stagger}
+            duration={duration}
+            bounce={bounce}
+            blurToFocus={blurToFocus}
+            revealOnScroll={revealOnScroll}
+            hoverEffect={hoverEffect}
+            captions={captions}
+            draggable={draggable}
+            dimmed={focusOnHover && hoveredId !== null && hoveredId !== item.id}
+            prefersReducedMotion={prefersReducedMotion}
+            onHoverStart={() => setHoveredId(item.id)}
+            onHoverEnd={() =>
+              setHoveredId((prev) => (prev === item.id ? null : prev))
+            }
+            onDragStartCard={() => setDraggedId(item.id)}
+            onDragOverCard={() => handleSwap(item.id)}
+            onDragEndCard={() => setDraggedId(null)}
+            onOpen={() => {
+              if (lightbox) setActiveLightboxIdx(idx);
+            }}
+          />
+        ))}
       </div>
 
       {/* Pure React Bits Masonry Lightbox Portal */}
@@ -376,35 +377,29 @@ function MasonryCardItem({
     onHoverEnd();
   };
 
+  // Pure GPU-composited transform + opacity entrance (zero blur/popLayout jank on category switch)
   const initialMotion = prefersReducedMotion
     ? { opacity: 1 }
     : {
         opacity: 0,
-        y: animateFrom === "bottom" ? 28 : -28,
-        scale: 0.96,
-        filter: blurToFocus ? "blur(8px)" : "blur(0px)",
+        y: animateFrom === "bottom" ? 18 : -18,
+        scale: 0.985,
       };
 
   const visibleMotion = {
     opacity: 1,
     y: 0,
     scale: 1,
-    filter: "blur(0px)",
   };
 
   return (
     <motion.div
-      layout={!prefersReducedMotion}
       initial={initialMotion}
-      animate={revealOnScroll ? undefined : visibleMotion}
-      whileInView={revealOnScroll ? visibleMotion : undefined}
-      viewport={{ once: true, amount: 0.15 }}
-      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
+      animate={visibleMotion}
       transition={{
-        duration,
-        delay: prefersReducedMotion ? 0 : index * stagger,
+        duration: Math.min(duration, 0.42),
+        delay: prefersReducedMotion ? 0 : Math.min(index * 0.025, 0.18),
         ease: EASE_OUT_EXPO,
-        layout: { type: "spring", stiffness: 320, damping: 28, bounce },
       }}
       draggable={draggable}
       onDragStart={onDragStartCard}
@@ -456,7 +451,22 @@ function MasonryCardItem({
         <div className="masonry-card__meta">
           <div className="masonry-card__kicker">
             <span>{item.category}</span>
-            {item.year && <span className="tabular-nums">{item.year}</span>}
+            <span className="inline-flex items-center gap-1.5">
+              {item.tools?.map((tool) => (
+                <span
+                  key={tool}
+                  title={`Dibuat dengan ${tool}`}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#57554F]"
+                >
+                  {tool === "Canva" ? (
+                    <CanvaLogo size={14} />
+                  ) : (
+                    <FigmaLogo size={14} />
+                  )}
+                </span>
+              ))}
+              {item.year && <span className="tabular-nums">{item.year}</span>}
+            </span>
           </div>
           <h3 className="masonry-card__title">{item.title}</h3>
           <p className="masonry-card__desc">{item.description}</p>

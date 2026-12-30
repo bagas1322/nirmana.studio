@@ -41,8 +41,8 @@ export function ShowcaseSection() {
             </h2>
           </div>
           <p className="max-w-xs text-xs text-[#9E9B93] sm:text-right sm:text-sm">
-            Seret ke samping atau klik panel kiri dan kanan untuk memutar 6
-            karya pilihan.
+            Seret ke samping atau klik panel kiri dan kanan untuk memutar{" "}
+            {items.length} karya pilihan Canva &amp; Figma.
           </p>
         </div>
       </div>

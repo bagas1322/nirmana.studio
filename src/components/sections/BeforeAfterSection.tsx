@@ -1,44 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { MoveHorizontal } from "lucide-react";
 
 export function BeforeAfterSection() {
-  const [split, setSplit] = useState<number>(52);
+  const [split, setSplit] = useState<number>(50);
 
   return (
     <section
       aria-labelledby="before-after-heading"
-      className="w-full border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="w-full bg-[#F7F6F2] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 border-t border-[#E2DFD7]/80 pt-14 sm:gap-10 sm:pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         {/* Left editorial copy */}
         <div className="space-y-5">
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[var(--text-secondary)]">
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#57554F]">
             Before &amp; After
           </p>
           <h2
             id="before-after-heading"
-            className="font-heading text-3xl font-semibold leading-tight text-[var(--text-primary)] sm:text-4xl"
+            className="font-heading text-3xl font-semibold leading-tight text-[#18181B] sm:text-4xl"
           >
-            Dari draf padat menjadi komposisi editorial yang rapi.
+            Dari potongan aset mentah menjadi atmosfer sinematik yang menyatu.
           </h2>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Banyak aset Canva gagal menarik perhatian bukan karena alatnya,
-            melainkan karena hierarki teks yang bertumpuk dan warna yang tidak
-            terkendali. Geser pembatas di samping untuk membandingkan draf
-            mentah dengan redesain terstruktur di Canva.
+          <p className="text-sm leading-relaxed text-[#57554F] sm:text-base">
+            Geser pembatas di samping untuk melihat perbedaan komposit awal
+            sebelum penataan cahaya dengan hasil akhir yang sudah melalui proses
+            blending kabut, rim-light, efek sihir, dan color grading di Canva
+            serta Figma.
           </p>
 
-          <dl className="grid grid-cols-1 gap-4 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-2">
+          <dl className="grid grid-cols-1 gap-4 border-t border-[#E2DFD7] pt-5 sm:grid-cols-2">
             <div>
-              <dt className="font-heading text-sm font-semibold text-[var(--text-primary)]">
+              <dt className="font-heading text-sm font-semibold text-[#18181B]">
                 Sebelum
               </dt>
-              <dd className="mt-1 text-sm text-[var(--text-secondary)]">
-                Kontras rendah, penempatan judul tidak seimbang, dan fokus visual
-                terpecah.
+              <dd className="mt-1 text-sm text-[#57554F]">
+                Potongan subjek, latar gunung, dan tipografi masih terpisah
+                secara kontras dan pencahayaan.
               </dd>
             </div>
             <div>
@@ -46,60 +45,45 @@ export function BeforeAfterSection() {
                 Sesudah (nirmana.studio)
               </dt>
               <dd className="mt-1 text-sm text-[#57554F]">
-                Grading warna menyatu, tipografi berhierarki jelas, dan ruang
-                napas terjaga di rasio 4:5.
+                Atmosfer badai menyatu, cahaya oranye dan hijau memantul natural
+                ke karakter, serta grain film terkendali.
               </dd>
             </div>
           </dl>
         </div>
 
-        {/* Right interactive comparison frame */}
+        {/* Right interactive real Before/After comparison frame */}
         <div className="flex flex-col gap-3">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[#121213] select-none">
-            {/* After layer (full crisp Zaestra poster) */}
+          <div className="relative mx-auto aspect-[3/4] w-full max-w-[430px] overflow-hidden rounded-[18px] border border-[#E2DFD7] bg-[#111113] select-none shadow-[0_24px_48px_-24px_rgba(24,24,27,0.3)]">
+            {/* After layer (Photo 1: finished cinematic composite) */}
             <div className="absolute inset-0">
-              <Image
-                src="/projects/interstellar.jpg"
-                alt="Sesudah redesain Canva: poster Interstellar dengan komposisi dan kontras terstruktur"
-                fill
-                sizes="(max-width: 640px) 100vw, 440px"
-                className="object-cover object-center"
+              <img
+                src="/projects/before-after-after.jpg"
+                alt="Sesudah: hasil akhir komposit Doomsday dengan pencahayaan atmosfer, glow, dan color grading"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
               />
-              <span className="absolute right-3 top-3 rounded-[8px] bg-[#1E3F32] px-3 py-1 text-xs font-medium text-[#F8F7F4]">
+              <span className="absolute right-3 top-3 rounded-[8px] bg-[#1E3F32] px-3 py-1 text-xs font-semibold text-[#F7F6F2]">
                 Sesudah
               </span>
             </div>
 
-            {/* Before layer (clipped by split %) */}
+            {/* Before layer (Photo 2: raw composite clipped by split %) */}
             <div
               className="absolute inset-0 overflow-hidden"
               style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
             >
-              <div className="relative h-full w-full bg-[#D8D5CC]">
-                <Image
-                  src="/projects/interstellar.jpg"
-                  alt="Sebelum redesain: draf poster mentah sebelum penataan warna dan tipografi"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 440px"
-                  className="object-cover object-center opacity-55 grayscale contrast-75 brightness-110"
-                />
-                {/* Unstructured legacy draft overlay */}
-                <div className="absolute inset-x-4 top-12 rounded-[6px] border-2 border-dashed border-[#575652] bg-[#F8F7F4]/92 p-3 text-left sm:inset-x-6 sm:top-16 sm:p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#575652] sm:text-[11px]">
-                    Draf Awal (Belum Ditata)
-                  </p>
-                  <p className="mt-1 font-heading text-base font-bold text-[#1C1C1E] sm:text-xl">
-                    INTERSTELLAR EVENT POSTER
-                  </p>
-                  <p className="mt-1 text-[11px] leading-snug text-[#575652] sm:text-xs">
-                    Teks menumpuk di area subjek utama tanpa hierarki ukuran dan
-                    tone warna belum diselaraskan.
-                  </p>
-                </div>
-                <span className="absolute left-3 top-3 rounded-[8px] bg-[#1C1C1E] px-3 py-1 text-xs font-medium text-[#F8F7F4]">
-                  Sebelum
-                </span>
-              </div>
+              <img
+                src="/projects/before-after-before.jpg"
+                alt="Sebelum: draf komposit mentah sebelum pencahayaan, efek kabut, dan color grading"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
+              <span className="absolute left-3 top-3 rounded-[8px] bg-[#18181B] px-3 py-1 text-xs font-semibold text-[#F7F6F2]">
+                Sebelum
+              </span>
             </div>
 
             {/* Divider line and handle */}
@@ -108,7 +92,7 @@ export function BeforeAfterSection() {
               style={{ left: `${split}%` }}
               className="pointer-events-none absolute inset-y-0 z-20 w-[2px] -translate-x-1/2 bg-[#FFFFFF]"
             >
-              <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[#FFFFFF] text-[#1C1C1E] shadow-[0_6px_18px_rgba(28,28,30,0.22)]">
+              <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E2DFD7] bg-[#FFFFFF] text-[#18181B] shadow-[0_6px_18px_rgba(24,24,27,0.28)]">
                 <MoveHorizontal className="h-4 w-4" />
               </div>
             </div>
@@ -116,8 +100,8 @@ export function BeforeAfterSection() {
             {/* Accessible full-frame range control */}
             <input
               type="range"
-              min={10}
-              max={90}
+              min={8}
+              max={92}
               value={split}
               onChange={(event) => setSplit(Number(event.target.value))}
               aria-label="Geser perbandingan desain sebelum dan sesudah"
@@ -126,7 +110,7 @@ export function BeforeAfterSection() {
             />
           </div>
 
-          <p className="text-center text-xs text-[var(--text-secondary)]">
+          <p className="text-center text-xs text-[#57554F]">
             Geser ke kiri atau kanan (atau gunakan tombol panah keyboard saat
             fokus).
           </p>

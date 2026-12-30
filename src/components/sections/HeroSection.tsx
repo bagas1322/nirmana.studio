@@ -2,6 +2,7 @@
 
 import { SplitText } from "@/components/ui/SplitText";
 import { Phone3DMockup } from "@/components/ui/Phone3DMockup";
+import { ToolStackBadges } from "@/components/ui/ToolLogos";
 import { useLenisScroll } from "@/components/providers/SmoothScrollProvider";
 import { SHOWCASE_PROJECTS } from "@/data/projects";
 
@@ -19,12 +20,12 @@ export function HeroSection() {
         <div className="mx-auto max-w-md text-center lg:col-span-4 lg:mx-0 lg:max-w-none lg:text-left">
           <SplitText
             tag="h1"
-            text="Visual Craft in Canva."
-            className="text-[clamp(2.35rem,9vw,4.25rem)] font-bold leading-[1.05] tracking-tight text-[#18181B]"
+            text="Visual Craft in Canva & Figma."
+            className="text-[clamp(2.2rem,8.4vw,3.9rem)] font-bold leading-[1.06] tracking-tight text-[#18181B]"
             effect="rise"
             splitType="chars"
-            delay={40}
-            duration={1.1}
+            delay={32}
+            duration={1.05}
             staggerFrom="start"
             trigger="load"
             hoverEffect="lift"
@@ -38,15 +39,15 @@ export function HeroSection() {
           <Phone3DMockup projects={SHOWCASE_PROJECTS} />
         </div>
 
-        {/* Right column: Concise SplitText intro + solid CTA */}
+        {/* Right column: Concise SplitText intro + solid CTA + Canva & Figma logos */}
         <div className="mx-auto flex max-w-md flex-col items-center gap-5 text-center lg:col-span-4 lg:mx-0 lg:max-w-none lg:items-start lg:gap-6 lg:pl-4 lg:text-left">
           <SplitText
             tag="p"
-            text="Studio desain spesialis materi visual Canva yang rapi, terstruktur, dan siap pakai untuk kebutuhan personal, event sekolah, hingga bisnis."
+            text="Studio desain grafis berbasis Canva dan Figma yang merancang poster sinematik, kebutuhan event sekolah, hingga materi visual bisnis yang rapi dan siap diedit ulang."
             className="text-[15px] leading-relaxed text-[#57554F] sm:text-base lg:text-lg"
             effect="fade"
             splitType="words"
-            delay={25}
+            delay={22}
             duration={0.9}
             trigger="load"
             hoverEffect="none"
@@ -63,6 +64,13 @@ export function HeroSection() {
           >
             Lihat Karya
           </a>
+
+          <div className="flex flex-col items-center gap-2 pt-1 lg:items-start">
+            <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#57554F]">
+              Dirancang dengan
+            </span>
+            <ToolStackBadges />
+          </div>
         </div>
       </div>
     </section>

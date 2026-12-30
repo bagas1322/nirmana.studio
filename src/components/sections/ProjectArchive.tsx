@@ -43,6 +43,7 @@ export function ProjectArchive() {
       aspectRatio: project.aspectRatio,
       year: project.year,
       dominantTone: project.dominantTone,
+      tools: project.tools,
     }));
   }, [selectedCategory]);
 
@@ -50,11 +51,11 @@ export function ProjectArchive() {
     <section
       id="proyek"
       aria-labelledby="proyek-heading"
-      className="w-full bg-[#F7F6F2] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="relative z-30 -mt-6 w-full rounded-t-[28px] bg-[#F7F6F2] px-4 pb-16 pt-16 sm:rounded-t-[36px] sm:px-8 sm:pb-24 sm:pt-24 lg:px-12 lg:pb-28"
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-7 sm:gap-10">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-lg space-y-2">
+        <div className="flex flex-col gap-6">
+          <div className="max-w-2xl space-y-2">
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#57554F]">
               Arsip Karya
             </p>
@@ -62,30 +63,35 @@ export function ProjectArchive() {
               id="proyek-heading"
               className="font-heading text-3xl font-semibold text-[#18181B] sm:text-4xl"
             >
-              Kurasi Karya Canva
+              Kurasi Karya Canva &amp; Figma
             </h2>
             <p className="text-sm text-[#57554F] sm:text-base">
-              Saring antara poster sinematik atau identitas event organisasi.
-              Klik karya untuk membuka pratinjau utuh di lightbox.
+              Total {PORTFOLIO_PROJECTS.length} karya grafis mulai dari poster
+              sinematik, sports editorial, hingga identitas event organisasi.
+              Klik karya untuk melihat pratinjau penuh di lightbox.
             </p>
           </div>
 
-          <JellyRadio
-            options={radioOptions}
-            value={selectedCategory}
-            onChange={setSelectedCategory}
-            gap={10}
-            swell={0.14}
-            barge={4}
-            chipColor="#EFECE6"
-            activeColor="#1E3F32"
-            textColor="#18181B"
-            activeTextColor="#F7F6F2"
-            ariaLabel="Filter kategori arsip proyek"
-          />
+          {/* Dedicated full-width filter bar row so pills never clip on any viewport */}
+          <div className="flex w-full items-center">
+            <JellyRadio
+              options={radioOptions}
+              value={selectedCategory}
+              onChange={setSelectedCategory}
+              gap={6}
+              swell={0.1}
+              barge={2}
+              chipColor="transparent"
+              activeColor="#1E3F32"
+              textColor="#57554F"
+              activeTextColor="#F7F6F2"
+              ariaLabel="Filter kategori arsip proyek"
+            />
+          </div>
         </div>
 
         <Masonry
+          key={selectedCategory}
           items={filteredItems}
           columns="auto"
           columnWidth={300}

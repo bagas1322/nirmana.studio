@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useLenisScroll } from "@/components/providers/SmoothScrollProvider";
+import { CanvaLogo, FigmaLogo } from "@/components/ui/ToolLogos";
 
 interface ProcessStep {
   number: string;
@@ -27,7 +28,7 @@ const PROCESS_STEPS: ProcessStep[] = [
     number: "01",
     title: "Brief & Riset",
     description:
-      "Memetakan tujuan materi, target audiens, referensi visual, serta jenis akun Canva (Free atau Pro) yang Anda gunakan.",
+      "Memetakan tujuan materi, target audiens, referensi visual, serta pilihan platform kerja (Canva atau Figma) yang paling pas untuk tim Anda.",
   },
   {
     number: "02",
@@ -37,15 +38,15 @@ const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: "03",
-    title: "Eksekusi Canva",
+    title: "Eksekusi Canva & Figma",
     description:
-      "Merakit seluruh komposisi, manipulasi cahaya, dan detail tipografi langsung di Canva dengan penamaan layer yang rapi.",
+      "Merakit seluruh komposisi, manipulasi cahaya, tekstur, dan detail tipografi di Canva maupun Figma dengan struktur layer yang rapi.",
   },
   {
     number: "04",
-    title: "Handover Editable Link",
+    title: "Handover File Editable",
     description:
-      "Menyerahkan tautan Canva siap edit beserta file ekspor resolusi tinggi (PNG, JPG, PDF) agar mudah diperbarui kapan saja.",
+      "Menyerahkan tautan Canva atau file Figma siap edit beserta hasil ekspor resolusi tinggi (PNG, JPG, PDF) agar mudah diperbarui kapan saja.",
   },
 ];
 
@@ -118,22 +119,52 @@ export function ProcessServices() {
     <section
       id="layanan"
       aria-labelledby="layanan-heading"
-      className="w-full border-t border-[#E2DFD7] bg-[#F7F6F2] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="w-full bg-[#F7F6F2] px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 sm:gap-24">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 border-t border-[#E2DFD7]/80 pt-14 sm:gap-24 sm:pt-20">
         {/* 4-Step Editorial Process */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div className="space-y-3 lg:sticky lg:top-28 lg:self-start">
+          <div className="space-y-4 lg:sticky lg:top-28 lg:self-start">
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#57554F]">
-              Proses Kerja
+              Proses Kerja &amp; Alat Studio
             </p>
             <h2 className="font-heading text-3xl font-semibold text-[#18181B] sm:text-4xl">
-              Empat tahap terukur dari brief sampai tautan siap edit.
+              Empat tahap terukur dari brief sampai file siap edit.
             </h2>
             <p className="text-sm leading-relaxed text-[#57554F] sm:text-base">
-              Alur pengerjaan di nirmana.studio dibuat transparan agar Anda
-              selalu tahu progres setiap tahap tanpa revisi berlarut.
+              nirmana.studio memadukan kecepatan kolaborasi Canva dan presisi
+              komposisi Figma agar setiap karya tampil tajam sekaligus mudah
+              diedit ulang.
             </p>
+
+            {/* Studio Craft Tools Card (Canva + Figma with official logos) */}
+            <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="flex items-start gap-3 rounded-[14px] border border-[#E2DFD7] bg-[#FFFFFF] p-4">
+                <CanvaLogo size={24} className="mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="font-heading text-sm font-semibold text-[#18181B]">
+                    Canva
+                  </p>
+                  <p className="text-xs leading-relaxed text-[#57554F]">
+                    Eksekusi cepat untuk konten media sosial, poster promosi,
+                    dan template link yang langsung bisa diedit klien.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 rounded-[14px] border border-[#E2DFD7] bg-[#FFFFFF] p-4">
+                <FigmaLogo size={24} className="mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="font-heading text-sm font-semibold text-[#18181B]">
+                    Figma
+                  </p>
+                  <p className="text-xs leading-relaxed text-[#57554F]">
+                    Presisi grid editorial, manipulasi tipografi kompleks,
+                    efek tekstur modern, dan sistem desain identitas acara.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <ol className="divide-y divide-[#E2DFD7] border-y border-[#E2DFD7]">

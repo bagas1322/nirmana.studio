@@ -25,9 +25,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "nirmana.studio | Visual Craft & Editorial Composition in Canva",
+  title: "nirmana.studio | Visual Craft in Canva & Figma",
   description:
-    "nirmana.studio adalah boutique design studio spesialis materi visual Canva: poster sinematik, desain non-formal, paket event sekolah, dan materi formal bisnis.",
+    "nirmana.studio adalah studio desain grafis berbasis Canva dan Figma untuk poster sinematik, desain non-formal, paket event sekolah, dan materi formal bisnis.",
 };
 
 export const viewport: Viewport = {

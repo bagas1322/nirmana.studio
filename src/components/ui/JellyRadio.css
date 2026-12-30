@@ -2,30 +2,16 @@
   display: inline-flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: var(--jr-gap, 10px);
+  gap: var(--jr-gap, 6px);
   max-width: 100%;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   padding: 6px;
-  border-radius: 16px;
+  border-radius: 9999px;
   border: 1px solid #E2DFD7;
   background-color: #FFFFFF;
+  box-shadow: 0 2px 14px rgba(24, 24, 27, 0.04);
   isolation: isolate;
-}
-
-@media (max-width: 639px) {
-  .jr-group {
-    width: 100%;
-    gap: 6px;
-    padding: 5px;
-    border-radius: 14px;
-  }
-
-  .jr-chip {
-    padding: 0 13px;
-    font-size: 0.8125rem;
-    scroll-snap-align: start;
-  }
 }
 
 .jr-chip {
@@ -38,9 +24,9 @@
   min-height: 44px;
   padding: 0 18px;
   border: 0;
-  border-radius: 11px;
-  background-color: var(--jr-chip, #EFECE6);
-  color: var(--jr-text, #18181B);
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--jr-text, #57554F);
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -48,11 +34,13 @@
   cursor: pointer;
   user-select: none;
   isolation: isolate;
+  scroll-snap-align: start;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .jr-chip:hover {
-  background-color: #E4E0D8;
+  background-color: #F3F1EC;
+  color: #18181B;
 }
 
 .jr-chip[data-active="true"] {
@@ -69,7 +57,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  border-radius: 11px;
+  border-radius: 9999px;
   background-color: var(--jr-active, #1E3F32);
   pointer-events: none;
 }
@@ -82,7 +70,35 @@
 .jr-count {
   position: relative;
   z-index: 2;
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background-color: #EFECE6;
+  color: #18181B;
+  font-size: 0.72rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  opacity: 0.8;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.jr-chip[data-active="true"] .jr-count {
+  background-color: rgba(247, 246, 242, 0.18);
+  color: #F7F6F2;
+}
+
+@media (max-width: 639px) {
+  .jr-group {
+    width: 100%;
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .jr-chip {
+    padding: 0 14px;
+    font-size: 0.8125rem;
+  }
 }

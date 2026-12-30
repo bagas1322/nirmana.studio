@@ -158,14 +158,18 @@ export function FloatingSplitNavbar() {
               : { y: 0, opacity: 1, scale: scrolled ? 0.985 : 1 }
         }
         transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-        className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:top-5 sm:px-6 lg:px-8"
+        className={cn(
+          "pointer-events-none fixed inset-x-0 top-0 z-50 px-4 py-3.5 transition-colors duration-300 sm:px-6 sm:py-4 lg:px-8",
+          scrolled &&
+            "border-b border-[#E2DFD7]/70 bg-[#F7F6F2]/75 backdrop-blur-md"
+        )}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           {/* Left brand pill */}
           <a
             href="#beranda"
             onClick={(e) => handleNavClick(e, "beranda", "#beranda")}
-            className="pointer-events-auto inline-flex min-h-[44px] items-center rounded-full border border-[#E2DFD7] bg-[#FFFFFF] px-5 font-heading text-sm font-bold tracking-[-0.02em] text-[#18181B] shadow-[0_2px_10px_rgba(24,24,27,0.04)] transition-colors hover:border-[#1E3F32]"
+            className="pointer-events-auto inline-flex min-h-[44px] items-center rounded-full border border-[#E2DFD7] bg-[#FFFFFF]/90 px-5 font-heading text-sm font-bold tracking-[-0.02em] text-[#18181B] shadow-[0_2px_12px_rgba(24,24,27,0.05)] backdrop-blur-md transition-colors hover:border-[#1E3F32]"
           >
             nirmana.studio
           </a>
@@ -173,7 +177,7 @@ export function FloatingSplitNavbar() {
           {/* Center floating menu pill (desktop) */}
           <nav
             aria-label="Menu bagian halaman"
-            className="pointer-events-auto relative isolate hidden items-center gap-1 rounded-full border border-[#E2DFD7] bg-[#FFFFFF] p-1.5 shadow-[0_2px_10px_rgba(24,24,27,0.04)] md:flex"
+            className="pointer-events-auto relative isolate hidden items-center gap-1 rounded-full border border-[#E2DFD7] bg-[#FFFFFF]/90 p-1.5 shadow-[0_2px_12px_rgba(24,24,27,0.05)] backdrop-blur-md md:flex"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;

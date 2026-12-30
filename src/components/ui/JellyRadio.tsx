@@ -57,14 +57,8 @@ export function JellyRadio<T extends string = string>({
       style={cssVars}
       className={`jr-group no-scrollbar ${className}`.trim()}
     >
-      {options.map((option, idx) => {
+      {options.map((option) => {
         const isActive = option.value === value;
-        const nudge =
-          prefersReducedMotion || isActive || activeIdx === -1
-            ? 0
-            : idx < activeIdx
-              ? -barge * 0.25
-              : barge * 0.25;
 
         return (
           <motion.button
@@ -74,13 +68,12 @@ export function JellyRadio<T extends string = string>({
             aria-checked={isActive}
             data-active={isActive ? "true" : "false"}
             onClick={() => onChange(option.value)}
-            animate={{ x: nudge }}
             whileTap={
               prefersReducedMotion
                 ? undefined
-                : { scaleX: 1 + swell * 0.35, scaleY: 1 - swell * 0.45 }
+                : { scale: 0.97 }
             }
-            transition={{ type: "spring", stiffness: 460, damping: 28 }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
             className="jr-chip"
           >
             {isActive && (
@@ -91,9 +84,9 @@ export function JellyRadio<T extends string = string>({
                     ? { duration: 0 }
                     : {
                         type: "spring",
-                        stiffness: 420,
-                        damping: 28,
-                        mass: 0.85,
+                        stiffness: 380,
+                        damping: 32,
+                        mass: 0.8,
                       }
                 }
                 className="jr-active-pill"

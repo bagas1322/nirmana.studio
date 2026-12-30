@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import {
   AlertCircle,
   ArrowUp,
@@ -11,6 +12,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { useLenisScroll } from "@/components/providers/SmoothScrollProvider";
+import { ToolStackBadges } from "@/components/ui/ToolLogos";
 
 interface FormState {
   name: string;
@@ -53,8 +55,22 @@ const QUICK_LINKS = [
   { label: "FAQ", target: "#faq" },
 ];
 
+const FOOTER_WORDMARK = "Nirmana.Studio";
+const MARQUEE_ITEMS = [
+  "Canva & Figma Craft",
+  "Poster & Key Art",
+  "Event Sekolah & Kampus",
+  "Sports & Editorial",
+  "Editable Handover",
+  "nirmana.studio",
+];
+
 export function ContactFooter() {
+  const prefersReducedMotion = useReducedMotion();
   const { scrollToSection } = useLenisScroll();
+  const footerRef = useRef<HTMLElement>(null);
+  const footerInView = useInView(footerRef, { once: true, amount: 0.12 });
+  const [hoveredCharIdx, setHoveredCharIdx] = useState<number | null>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success">(
@@ -94,7 +110,7 @@ export function ContactFooter() {
 
   const buildWhatsAppUrl = (data: FormState) => {
     const lines = [
-      "Halo nirmana.studio, saya ingin konsultasi/pesan desain Canva:",
+      "Halo nirmana.studio, saya ingin konsultasi/pesan desain Canva & Figma:",
       "",
       `Nama: ${data.name.trim()}`,
       `Kontak: ${data.contact.trim()}`,
@@ -132,14 +148,14 @@ export function ContactFooter() {
   };
 
   return (
-    <div className="w-full border-t border-[#E2DFD7] bg-[#F7F6F2]">
+    <div className="w-full bg-[#F7F6F2]">
       {/* Editorial 2-Column Contact Section */}
       <section
         id="kontak"
         aria-labelledby="kontak-heading"
         className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
       >
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 border-t border-[#E2DFD7]/80 pt-14 sm:pt-20 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           {/* Left column: collaboration invite, response time, direct cards, 3-step summary */}
           <div className="flex flex-col justify-between gap-8">
             <div className="space-y-4">
@@ -152,7 +168,8 @@ export function ContactFooter() {
                 id="kontak-heading"
                 className="font-heading text-3xl font-semibold leading-tight text-[#18181B] sm:text-4xl"
               >
-                Siap merapikan materi visual Canva Anda bersama nirmana.studio?
+                Siap merapikan materi visual Canva &amp; Figma bersama
+                nirmana.studio?
               </h2>
               <p className="text-sm leading-relaxed text-[#57554F] sm:text-base">
                 Ceritakan kebutuhan desain personal, kepanitiaan sekolah, atau
@@ -441,7 +458,7 @@ export function ContactFooter() {
                       if (errors.message)
                         setErrors({ ...errors, message: undefined });
                     }}
-                    placeholder="Ceritakan konsep, jumlah desain, ukuran/rasio, serta akun Canva (Free/Pro)..."
+                    placeholder="Ceritakan konsep, jumlah desain, ukuran/rasio, serta pilihan file (Canva atau Figma)..."
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={
                       errors.message ? "message-error" : undefined
@@ -474,20 +491,107 @@ export function ContactFooter() {
         </div>
       </section>
 
-      {/* Signature Editorial Footer */}
-      <footer className="border-t border-[#E2DFD7] bg-[#FFFFFF]">
+      {/* Signature Editorial Dark Footer with Interactive Proximity Wordmark & Subtle Ticker */}
+      <footer
+        ref={footerRef}
+        className="stage-dark overflow-hidden rounded-t-[28px] bg-[#111113] text-[#F3EDE4] sm:rounded-t-[36px]"
+      >
+        {/* Subtle editorial marquee strip (pauses on hover) */}
+        <div
+          aria-hidden="true"
+          className="footer-marquee border-b border-[#242321] py-3.5"
+        >
+          <div className="footer-marquee-track">
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                className="flex shrink-0 items-center gap-8 pr-8 text-[11px] font-medium tracking-[0.2em] uppercase text-[#9E9B93]"
+              >
+                {MARQUEE_ITEMS.map((item) => (
+                  <span key={`${dup}-${item}`} className="inline-flex items-center gap-8">
+                    <span>{item}</span>
+                    <span className="h-1 w-1 rounded-full bg-[#4E8C72]" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-10 pt-12 sm:gap-12 sm:px-8 sm:pt-16 lg:px-12">
-          {/* Large Studio Identity Block */}
-          <div className="flex flex-col gap-7 border-b border-[#E2DFD7] pb-8 sm:pb-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-md space-y-2.5">
-              <p className="font-heading text-3xl font-bold tracking-[-0.03em] text-[#18181B] sm:text-5xl">
-                nirmana.studio
+          {/* Full-width Interactive Proximity Wave Wordmark */}
+          <div
+            onMouseLeave={() => setHoveredCharIdx(null)}
+            className="overflow-hidden border-b border-[#242321] pb-8 pt-2 sm:pb-10"
+          >
+            <p
+              aria-label="Nirmana.Studio"
+              className="flex flex-wrap items-baseline justify-start font-editorial text-[clamp(3.2rem,11vw,8.75rem)] leading-[0.98] tracking-[-0.03em] text-[#F3EDE4] select-none"
+            >
+              {FOOTER_WORDMARK.split("").map((char, idx) => {
+                const distance =
+                  hoveredCharIdx === null ? 99 : Math.abs(hoveredCharIdx - idx);
+                const liftY =
+                  prefersReducedMotion || hoveredCharIdx === null
+                    ? 0
+                    : distance === 0
+                      ? -14
+                      : distance === 1
+                        ? -7
+                        : distance === 2
+                          ? -2
+                          : 0;
+                const isDot = char === ".";
+                const isNear = !prefersReducedMotion && distance <= 1;
+
+                return (
+                  <motion.span
+                    key={`${char}-${idx}`}
+                    onMouseEnter={() => setHoveredCharIdx(idx)}
+                    initial={
+                      prefersReducedMotion
+                        ? { y: 0, opacity: 1 }
+                        : { y: 48, opacity: 0 }
+                    }
+                    animate={
+                      footerInView
+                        ? {
+                            y: liftY,
+                            opacity: 1,
+                            color: isDot || isNear ? "#4E8C72" : "#F3EDE4",
+                          }
+                        : { y: 48, opacity: 0 }
+                    }
+                    transition={{
+                      y: { type: "spring", stiffness: 360, damping: 24 },
+                      opacity: {
+                        duration: 0.55,
+                        delay: prefersReducedMotion ? 0 : idx * 0.024,
+                      },
+                      color: { duration: 0.2 },
+                    }}
+                    className={
+                      isDot
+                        ? "inline-block cursor-pointer px-0.5 text-[#4E8C72]"
+                        : "inline-block cursor-pointer"
+                    }
+                  >
+                    {char}
+                  </motion.span>
+                );
+              })}
+            </p>
+          </div>
+
+          {/* Info & Navigation Row */}
+          <div className="flex flex-col gap-7 border-b border-[#242321] pb-10 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-md space-y-4">
+              <p className="text-sm leading-relaxed text-[#A8A29E]">
+                Visual Craft &amp; Editorial Composition in Canva &amp; Figma.
+                Membantu personal, panitia event sekolah, dan bisnis tampil rapi
+                melalui aset visual yang mudah diedit ulang.
               </p>
-              <p className="text-sm leading-relaxed text-[#57554F]">
-                Visual Craft &amp; Editorial Composition in Canva. Membantu
-                personal, panitia event sekolah, dan bisnis tampil rapi melalui
-                aset visual yang mudah diedit ulang.
-              </p>
+              <ToolStackBadges variant="muted" className="pt-1" />
             </div>
 
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
@@ -506,33 +610,39 @@ export function ContactFooter() {
                         -88
                       );
                     }}
-                    className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#57554F] transition-colors hover:text-[#18181B]"
+                    className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#A8A29E] transition-colors hover:text-[#F3EDE4]"
                   >
                     {link.label}
                   </a>
                 ))}
               </nav>
 
-              <button
+              <motion.button
                 type="button"
                 onClick={() => scrollToSection(0)}
-                className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-4 text-sm font-medium text-[#18181B] transition-colors hover:border-[#1E3F32] hover:text-[#1E3F32] sm:w-auto"
+                whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
+                className="group inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#2B2A28] bg-[#1B1B1E] px-5 text-sm font-medium text-[#F3EDE4] transition-colors hover:border-[#F3EDE4] sm:w-auto"
               >
                 <span>Kembali ke Atas</span>
-                <ArrowUp className="h-4 w-4" aria-hidden="true" />
-              </button>
+                <ArrowUp
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1"
+                  aria-hidden="true"
+                />
+              </motion.button>
             </div>
           </div>
 
           {/* Bottom Copyright & Social Row */}
-          <div className="flex flex-col items-start justify-between gap-3 text-xs text-[#57554F] sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
-            <p>© 2026 nirmana.studio · Crafted in Canva.</p>
+          <div className="flex flex-col items-start justify-between gap-3 text-xs text-[#A8A29E] sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
+            <p>© 2026 nirmana.studio · Crafted in Canva &amp; Figma.</p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#18181B]"
+                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F3EDE4]"
               >
                 WhatsApp ({WHATSAPP_DISPLAY})
               </a>
@@ -540,13 +650,13 @@ export function ContactFooter() {
                 href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#18181B]"
+                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F3EDE4]"
               >
                 @{INSTAGRAM_HANDLE}
               </a>
               <a
                 href={`mailto:${EMAIL_ADDRESS}`}
-                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#18181B]"
+                className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F3EDE4]"
               >
                 {EMAIL_ADDRESS}
               </a>
